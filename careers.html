@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}
+<h1>Explore careers</h1>
+<input id="search" type="search" placeholder="Search, for example: doctor" aria-label="Search careers">
+<div class="grid">{% for c in careers %}
+<a class="card" href="/career/{{ c.id }}"><h2>{{ c.name }}</h2><p>{{ c.course }}</p></a>{% endfor %}</div>
+<script>
+search.oninput = () => document.querySelectorAll('.card').forEach(card =>
+  card.hidden = !card.textContent.toLowerCase().includes(search.value.toLowerCase()));
+</script>
+{% endblock %}

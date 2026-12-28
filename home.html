@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block body %}
+<header>
+<h1>Your future, mapped out</h1>
+<p class="lead">Answer a few easy questions and see study paths that match what you like.</p>
+<a class="btn" href="#quiz">Start the quiz</a>
+</header>
+<form id="quiz" method="post" action="/results">
+<fieldset><legend>What are you studying or have finished?</legend><div class="chips">
+{% for v, t in [("10","10th"),("inter","Intermediate"),("degree","Degree")] %}
+<label><input type="radio" name="level" value="{{ v }}" required><span>{{ t }}</span></label>{% endfor %}
+</div></fieldset>
+<fieldset><legend>Intermediate stream (skip if not in Intermediate)</legend><div class="chips">
+{% for v, t in [("mpc","MPC"),("bipc","BiPC"),("other","Commerce or Arts")] %}
+<label><input type="radio" name="stream" value="{{ v }}" {% if v=="other" %}checked{% endif %}><span>{{ t }}</span></label>{% endfor %}
+</div></fieldset>
+{% for key, text in questions.items() %}
+<fieldset><legend>{{ text }}</legend><div class="chips">
+{% for v, t in [(1,"No"),(3,"A little"),(5,"Yes!")] %}
+<label><input type="radio" name="{{ key }}" value="{{ v }}" {% if v==3 %}checked{% endif %}><span>{{ t }}</span></label>{% endfor %}
+</div></fieldset>
+{% endfor %}
+<button class="btn">Show my careers</button>
+</form>{% endblock %}
