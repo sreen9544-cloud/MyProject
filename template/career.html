@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block body %}
+<h1>{{ c.name }}</h1>
+<div class="grid">
+<div class="card"><h2>Course</h2><p>{{ c.course }}</p></div>
+<div class="card"><h2>Exams</h2><p>{{ c.exam }}</p></div>
+<div class="card"><h2>Starting salary per year</h2><p>₹{{ c.salary }} (rough estimate)</p></div>
+</div>
+<h2>Your roadmap</h2>
+<ol>{% for step in c.roadmap.split(" > ") %}<li>{{ step }}</li>{% endfor %}</ol>
+<p>Check eligibility and dates in the official notification.</p>
+{% endblock %}
